@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b5f58">
+<meta name="color-scheme" content="light dark">
+<title>Sertifikat reyestri</title>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3L21 2M16 7l3 3M14 9l2 2"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></symbol>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <div class="brand"><span class="logo"><svg class="ic"><use href="#i-scan"/></svg></span><h1>Sertifikat reyestri</h1></div>
+  <div class="status">
+    <button type="button" class="pill" id="engine" title="Analiz mühərriki">Yerli OCR</button>
+    <span class="pill pill-conn" id="conn"><span class="dot" id="dot"></span><span id="connText">Qoşulur</span></span>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Bölmələr">
+  <button type="button" role="tab" aria-selected="true" data-tab="analyze"><svg class="ic"><use href="#i-scan"/></svg><span>Analiz</span></button>
+  <button type="button" role="tab" aria-selected="false" data-tab="db"><svg class="ic"><use href="#i-database"/></svg><span>Baza</span></button>
+  <button type="button" role="tab" aria-selected="false" data-tab="courses"><svg class="ic"><use href="#i-book"/></svg><span>Kurslar</span></button>
+  <button type="button" role="tab" aria-selected="false" data-tab="ai"><svg class="ic"><use href="#i-bolt"/></svg><span>OpenRouter</span></button>
+</nav>
+
+<main>
+  <div id="fbError" class="note note-err" hidden></div>
+
+  <section id="tab-analyze">
+    <div class="card capture">
+      <div class="capture-actions">
+        <label class="btn btn-primary btn-lg" for="camInput"><svg class="ic"><use href="#i-camera"/></svg><span>Kamera</span></label>
+        <label class="btn btn-secondary btn-lg" for="fileInput"><svg class="ic"><use href="#i-image"/></svg><span>Qalereya</span></label>
+      </div>
+      <input class="sr-only" type="file" id="camInput" accept="image/*" capture="environment">
+      <input class="sr-only" type="file" id="fileInput" accept="image/*" multiple>
+      <div class="drop" id="drop">Şəkilləri bura buraxın</div>
+      <p class="hint">Şəkil seçildikdən sonra analiz avtomatik başlayır. Bir şəkildə bir neçə sertifikat ola bilər.</p>
+      <div class="queue" id="queue"></div>
+      <div class="capture-foot">
+        <label class="switch"><input type="checkbox" id="autoSave"><span class="track"></span><span class="lbl">Əmin olunan nəticələri avtomatik bazaya yaz</span></label>
+        <button type="button" class="btn btn-ghost btn-sm" id="clearBtn" hidden><svg class="ic"><use href="#i-x"/></svg><span>Təmizlə</span></button>
+      </div>
+      <div class="progress" id="progress" aria-live="polite"></div>
+    </div>
+
+    <div id="results"></div>
+
+    <div class="dock" id="dock" hidden>
+      <div class="dock-info"><strong id="selCount">0</strong><span>seçilib</span></div>
+      <div class="dock-actions">
+        <button type="button" class="btn btn-secondary" id="copySel"><svg class="ic"><use href="#i-copy"/></svg><span>Kopyala</span></button>
+        <button type="button" class="btn btn-primary" id="saveSel"><svg class="ic"><use href="#i-save"/></svg><span>Bazaya yaz</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-db" hidden>
+    <div class="toolbar">
+      <label class="search"><svg class="ic"><use href="#i-search"/></svg><input type="search" id="q" placeholder="Nömrə, ad, kod, kurs üzrə axtar" autocomplete="off" aria-label="Axtarış"></label>
+      <div class="toolbar-actions">
+        <button type="button" class="btn btn-secondary" id="copyAll"><svg class="ic"><use href="#i-copy"/></svg><span>Hamısını kopyala</span></button>
+        <button type="button" class="btn btn-secondary" id="csvBtn"><svg class="ic"><use href="#i-download"/></svg><span>CSV</span></button>
+        <button type="button" class="btn btn-secondary" id="tsvBtn"><svg class="ic"><use href="#i-download"/></svg><span>TSV</span></button>
+      </div>
+    </div>
+    <p class="muted" id="count"></p>
+    <div id="dbList" class="list"></div>
+    <p class="empty" id="dbEmpty" hidden>Bazada hələ sertifikat yoxdur. Analiz bölməsindən əlavə edin.</p>
+    <button type="button" class="btn btn-secondary btn-block" id="dbMore" hidden>Daha çox göstər</button>
+  </section>
+
+  <section id="tab-courses" hidden>
+    <p class="muted lead">Sertifikat nömrəsinin ilk iki hərfi kursun kodudur. Eyni kod üçün bir neçə ad varsa, hər adı ayrıca sətirə yazın.</p>
+    <div id="courseList" class="list"></div>
+  </section>
+
+  <section id="tab-ai" hidden></section>
+</main>
+
+<div id="dlg" class="modal" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
