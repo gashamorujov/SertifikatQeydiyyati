@@ -1,0 +1,416 @@
+Worked for 21s
+
+Əlbəttə. Bu dəfə mətni daha sadə ingilis cümlələri ilə yazıram. Məqsəd odur ki, danışarkən çətin sözlərə ilişməyəsən, cümlələri rahat deyə biləsən və auditoriya səni asanlıqla başa düşsün.
+
+Təqdimat faylını yenidən yoxladım. Konfrans proqramında qəbul edilmiş mövzunun dəqiq adı belədir:
+
+The Human Factor in Ship Handling: An Analytical Review of the ‘Over-Reliance’ Problem in the Use of ECDIS
+
+Təqdim edən: Gasham Orujov
+
+Sənin PowerPoint-in birinci slaydında başlıq bir qədər fərqlidir. Məsləhətim budur ki, birinci slaydda da yuxarıdakı rəsmi başlıqdan istifadə edəsən.
+
+### Sadələşdirilmiş çıxış mətni
+
+### Slide 1 — Introduction
+
+English:
+
+Good afternoon, everyone.
+
+First of all, thank you for giving me this opportunity.
+
+My name is Gasham Orujov.
+
+Today, I would like to talk about the human factor in ship handling and the problem of over-reliance on ECDIS.
+
+ECDIS is a very useful system in modern navigation. It helps officers plan routes and check the ship's position.
+
+But sometimes, officers trust this system too much.
+
+Today, I will explain why this can be dangerous and why human observation is still very important.
+
+Azərbaycan dilində:
+
+Hər vaxtınız xeyir.
+
+İlk növbədə mənə bu imkanı yaratdığınız üçün təşəkkür edirəm.
+
+Mənim adım Gasham Orujovdur.
+
+Bu gün gəminin idarə edilməsində insan faktoru və ECDIS-ə həddindən artıq etibar problemi haqqında danışacağam.
+
+ECDIS müasir naviqasiyada çox faydalı sistemdir. O, zabitlərə marşrut planlaşdırmağa və gəminin mövqeyini yoxlamağa kömək edir.
+
+Amma bəzən zabitlər bu sistemə həddindən artıq etibar edirlər.
+
+Bu gün bunun nə üçün təhlükəli ola biləcəyini və insan müşahidəsinin nə üçün hələ də vacib olduğunu izah edəcəyəm.
+
+### Slide 2 — Introduction
+
+English:
+
+ECDIS means Electronic Chart Display and Information System.
+
+It is one of the most important tools in modern ship navigation.
+
+It shows the ship's position, route, and nearby dangers.
+
+It also helps officers plan their voyages.
+
+However, ECDIS is not perfect. It can show incorrect information if the charts are not updated or if there is a problem with the sensors.
+
+For this reason, officers must not trust only one system.
+
+They must also use their knowledge, experience, and other navigation equipment.
+
+Azərbaycan dilində:
+
+ECDIS elektron xəritə və informasiya sistemi deməkdir.
+
+Bu, müasir gəmi naviqasiyasının ən vacib vasitələrindən biridir.
+
+Sistem gəminin mövqeyini, marşrutunu və yaxınlıqdakı təhlükələri göstərir.
+
+O, həmçinin zabitlərə səfəri planlaşdırmağa kömək edir.
+
+Lakin ECDIS mükəmməl sistem deyil. Xəritələr yenilənmədikdə və ya sensorlarda problem olduqda yanlış məlumat göstərə bilər.
+
+Bu səbəbdən zabitlər yalnız bir sistemə etibar etməməlidirlər.
+
+Onlar öz biliklərindən, təcrübələrindən və digər naviqasiya avadanlıqlarından da istifadə etməlidirlər.
+
+### Slide 3 — ECDIS Advantages
+
+English:
+
+Now, let's look at the main advantages of ECDIS.
+
+First, it helps officers see the ship's position clearly.
+
+Second, it makes route planning easier.
+
+Third, it helps officers identify dangers near the ship.
+
+It can also give warnings about dangerous situations.
+
+Another advantage is that it can show information from different navigation systems.
+
+All these functions make navigation easier and more efficient.
+
+But we must remember one thing: ECDIS is a tool. It helps the officer, but it cannot replace the officer.
+
+Azərbaycan dilində:
+
+İndi ECDIS-in əsas üstünlüklərinə baxaq.
+
+Birincisi, o, zabitlərə gəminin mövqeyini aydın şəkildə görməyə kömək edir.
+
+İkincisi, marşrut planlaşdırılmasını asanlaşdırır.
+
+Üçüncüsü, gəminin yaxınlığındakı təhlükələri müəyyən etməyə kömək edir.
+
+O, həmçinin təhlükəli vəziyyətlər barədə xəbərdarlıq edə bilər.
+
+Digər üstünlüyü müxtəlif naviqasiya sistemlərindən gələn məlumatları göstərə bilməsidir.
+
+Bütün bu funksiyalar naviqasiyanı daha asan və səmərəli edir.
+
+Amma bir şeyi yadda saxlamalıyıq: ECDIS sadəcə bir vasitədir. O, zabitə kömək edir, amma zabiti əvəz edə bilməz.
+
+### Slide 4 — The Problem of Over-Reliance
+
+English:
+
+Now, I would like to explain the main problem of my presentation.
+
+This problem is called over-reliance.
+
+Over-reliance means trusting a system too much.
+
+For example, an officer may look only at the ECDIS screen.
+
+He may forget to check the radar or look outside the bridge windows.
+
+This can be dangerous.
+
+Why?
+
+Because the screen does not always show the complete situation.
+
+The officer must look around, check other equipment, and understand what is happening near the ship.
+
+If the officer depends only on ECDIS, he may lose situational awareness.
+
+In simple words, he may not fully understand what is happening around the vessel.
+
+Azərbaycan dilində:
+
+İndi təqdimatımın əsas problemini izah etmək istəyirəm.
+
+Bu problem həddindən artıq etibar adlanır.
+
+Həddindən artıq etibar bir sistemə çox güvənmək deməkdir.
+
+Məsələn, zabit yalnız ECDIS ekranına baxa bilər.
+
+O, radarı yoxlamağı və körpüdən çölə baxmağı unuda bilər.
+
+Bu isə təhlükəli ola bilər.
+
+Niyə?
+
+Çünki ekran hər zaman vəziyyəti tam göstərmir.
+
+Zabit ətrafı müşahidə etməli, digər avadanlıqları yoxlamalı və gəminin yaxınlığında nə baş verdiyini anlamalıdır.
+
+Əgər zabit yalnız ECDIS-dən asılı olarsa, situasiya məlumatlılığını itirə bilər.
+
+Sadə dillə desək, gəminin ətrafında baş verənləri tam anlamaya bilər.
+
+### Slide 5 — Risky Situations
+
+English:
+
+Over-reliance on ECDIS can be especially dangerous in difficult conditions.
+
+For example, when a ship is sailing through a narrow channel, the officer must be very careful.
+
+There may be little space for turning or changing the ship's direction.
+
+A small mistake can cause grounding or collision.
+
+Another example is bad weather.
+
+Fog and heavy rain can make visibility very poor.
+
+In these situations, officers must use radar and other available equipment.
+
+They must also keep a proper lookout.
+
+They should never depend only on the information shown on the ECDIS screen.
+
+Azərbaycan dilində:
+
+ECDIS-ə həddindən artıq etibar çətin şəraitdə xüsusilə təhlükəli ola bilər.
+
+Məsələn, gəmi dar kanaldan keçərkən zabit çox diqqətli olmalıdır.
+
+Gəminin dönməsi və istiqamətini dəyişməsi üçün yer az ola bilər.
+
+Kiçik bir səhv gəminin saya oturmasına və ya toqquşmaya səbəb ola bilər.
+
+Digər nümunə pis hava şəraitidir.
+
+Duman və güclü yağış görünüşü çox zəiflədə bilər.
+
+Belə vəziyyətlərdə zabitlər radar və digər mövcud avadanlıqlardan istifadə etməlidirlər.
+
+Onlar lazımi müşahidəni də davam etdirməlidirlər.
+
+Yalnız ECDIS ekranında göstərilən məlumatlara güvənməməlidirlər.
+
+### Slide 6 — International Conventions
+
+English:
+
+There are also international rules about safe navigation.
+
+Two important examples are SOLAS and COLREG.
+
+SOLAS is about the safety of life at sea.
+
+It includes important requirements for ships and their safety equipment.
+
+COLREG is about preventing collisions at sea.
+
+These rules show that safe navigation needs attention, observation, and responsibility.
+
+Modern technology is important, but the officer must still make professional decisions.
+
+Azərbaycan dilində:
+
+Təhlükəsiz naviqasiya ilə bağlı beynəlxalq qaydalar da mövcuddur.
+
+Bunun iki mühüm nümunəsi SOLAS və COLREG-dir.
+
+SOLAS dənizdə insan həyatının təhlükəsizliyi haqqındadır.
+
+Bu sənəd gəmilər və onların təhlükəsizlik avadanlıqları ilə bağlı mühüm tələbləri əhatə edir.
+
+COLREG isə dənizdə toqquşmaların qarşısının alınması haqqındadır.
+
+Bu qaydalar göstərir ki, təhlükəsiz naviqasiya diqqət, müşahidə və məsuliyyət tələb edir.
+
+Müasir texnologiya vacibdir, amma zabit yenə də peşəkar qərarlar verməlidir.
+
+### Slide 7 — COLREG Rules 2, 5, 7
+
+English:
+
+Now, I would like to talk about three important COLREG rules.
+
+The first one is Rule 2. It is about responsibility.
+
+It means that the captain and the crew must always act responsibly and take the necessary precautions.
+
+The second one is Rule 5. It is about lookout.
+
+Every vessel must keep a proper lookout by sight and hearing.
+
+This means that officers must not look only at the screens. They must also observe the sea around the vessel.
+
+The third one is Rule 7. It is about the risk of collision.
+
+Officers must use all available means to check if there is a risk of collision.
+
+If they are not sure, they must consider that a risk may exist.
+
+These three rules show that human responsibility is still very important, even with modern technology.
+
+Azərbaycan dilində:
+
+İndi COLREG-in üç mühüm qaydası haqqında danışmaq istəyirəm.
+
+Birinci qayda 2-ci qaydadır. Bu qayda məsuliyyət haqqındadır.
+
+Bu o deməkdir ki, kapitan və heyət hər zaman məsuliyyətlə davranmalı və lazımi ehtiyat tədbirlərini görməlidir.
+
+İkinci qayda 5-ci qaydadır. Bu, müşahidə haqqındadır.
+
+Hər bir gəmi görmə və eşitmə vasitəsilə lazımi müşahidə aparmalıdır.
+
+Bu o deməkdir ki, zabitlər yalnız ekranlara baxmamalıdırlar. Onlar gəminin ətrafındakı dənizi də müşahidə etməlidirlər.
+
+Üçüncü qayda 7-ci qaydadır. Bu, toqquşma riski haqqındadır.
+
+Zabitlər toqquşma riskinin olub-olmadığını yoxlamaq üçün bütün mövcud vasitələrdən istifadə etməlidirlər.
+
+Əmin olmadıqda, riskin mövcud ola biləcəyini nəzərə almalıdırlar.
+
+Bu üç qayda göstərir ki, müasir texnologiyaya baxmayaraq, insan məsuliyyəti hələ də çox vacibdir.
+
+### Slide 8 — Ship Accident Caused by Human Error
+
+Videodan əvvəl:
+
+Now, I would like to show you a real example of a ship accident.
+
+This accident shows how human mistakes can lead to serious consequences.
+
+Even a small mistake can put a ship and its crew in danger.
+
+Please watch this video.
+
+Videodan sonra:
+
+As we can see, human attention is very important in ship navigation.
+
+Officers must always stay alert.
+
+### Slide 9 — The Importance of Human Attention
+
+Videodan əvvəl:
+
+Now, let's watch another video.
+
+It shows a ship accident.
+
+We must always be careful when we are at sea.
+
+Even a small mistake can cause a big accident.
+
+Let's watch the video.
+
+Videodan sonra:
+
+We must always pay attention.
+
+Technology helps us, but people make the decisions.
+
+Azərbaycan dilində mənası
+
+* Slide 8: İndi sizə gəmi qəzasının real nümunəsini göstərmək istəyirəm. Bu qəza insan səhvlərinin ciddi nəticələrə səbəb ola biləcəyini göstərir. Hətta kiçik bir səhv gəmini və heyəti təhlükə altına sala bilər. Gəlin videoya baxaq. Videodan sonra: Gördüyümüz kimi, gəmi naviqasiyasında insan diqqəti çox vacibdir. Zabitlər hər zaman diqqətli olmalıdırlar.
+
+* Slide 9: İndi başqa bir videoya baxaq. Bu videoda gəmi qəzası göstərilir. Dənizdə hər zaman diqqətli olmalıyıq. Hətta kiçik bir səhv böyük qəzaya səbəb ola bilər. Gəlin videoya baxaq. Videodan sonra: Biz hər zaman diqqətli olmalıyıq. Texnologiya bizə kömək edir, amma qərarları insanlar verir.
+
+### Slide 10 — Conclusion
+
+English:
+
+Finally, I would like to summarize my presentation.
+
+ECDIS is a very important tool in modern navigation.
+
+It makes navigation easier and helps officers work more efficiently.
+
+But we must not forget the human factor.
+
+Too much trust in ECDIS can create dangerous situations.
+
+Officers must always observe, check information, and use their experience.
+
+Technology is important, but human responsibility is more important.
+
+In my opinion, the best way to ensure safe navigation is to use technology and human skills together.
+
+Azərbaycan dilində:
+
+Sonda təqdimatımı ümumiləşdirmək istəyirəm.
+
+ECDIS müasir naviqasiyada çox vacib vasitədir.
+
+O, naviqasiyanı asanlaşdırır və zabitlərə daha səmərəli işləməyə kömək edir.
+
+Amma insan faktorunu unutmamalıyıq.
+
+ECDIS-ə həddindən artıq etibar təhlükəli vəziyyətlər yarada bilər.
+
+Zabitlər daim müşahidə aparmalı, məlumatları yoxlamalı və öz təcrübələrindən istifadə etməlidirlər.
+
+Texnologiya vacibdir, amma insan məsuliyyəti daha vacibdir.
+
+Mənim fikrimcə, təhlükəsiz naviqasiyanı təmin etməyin ən yaxşı yolu texnologiyadan və insan bacarıqlarından birlikdə istifadə etməkdir.
+
+### Slide 11 — Thank You
+
+English:
+
+Thank you very much for your attention.
+
+I hope you found my presentation interesting and useful.
+
+I will be happy to answer your questions.
+
+Azərbaycan dilində:
+
+Diqqətinizə görə çox sağ olun.
+
+Ümid edirəm ki, təqdimatım sizin üçün maraqlı və faydalı oldu.
+
+Suallarınızı cavablandırmaqdan məmnun olaram.
+
+### Yadda saxlamağın vacib olduğu sözlər
+
+| İngilis sözü          | Mənası                  | Təxmini tələffüz      |
+| --------------------- | ----------------------- | --------------------- |
+| Human factor          | İnsan faktoru           | Hyu-mən faktor        |
+| Over-reliance         | Həddindən artıq etibar  | Ou-vər ri-lay-əns     |
+| Navigation            | Naviqasiya              | Nə-vi-geyşın          |
+| Safety                | Təhlükəsizlik           | Seyf-ti               |
+| Lookout               | Müşahidə                | Luk-aut               |
+| Collision             | Toqquşma                | Kə-li-jən             |
+| Grounding             | Saya oturma             | Qraun-dinq            |
+| Responsibility        | Məsuliyyət              | Ri-sponsə-biliti      |
+| Situational awareness | Situasiya məlumatlılığı | Siçu-eyşənəl ə-vernəs |
+| Equipment             | Avadanlıq               | İ-kvip-mənt           |
+
+### Sonda sənə üç vacib məsləhət
+
+* Sadə danış: Çətin cümlələr qurmağa çalışma. Qısa və aydın cümlələr daha yaxşıdır.
+
+* Əzbər oxuma: Hər slaydda əsas fikri başa düş və auditoriyaya izah et.
+
+* Vaxtı məşq et: Bu mətnin sürətindən və fasilələrdən asılı olaraq çıxış müddəti dəyişəcək. Bir dəfə saat tutaraq səsli məşq et və 15 dəqiqəyə uyğunlaşdır.
+
+Xüsusi qeyd: 8 və 9-cu slaydlar yüklədiyin PowerPoint faylında mətnsizdir. Onlara yuxarıdakı əlavə danışıq hissələrini yalnız həmin slaydların görüntüsü ilə uyğun gəlirsə istifadə et. COLREG və SOLAS haqqında danışarkən də onları ECDIS-in yalnız əlavə vasitə olduğunu birbaşa deyən qaydalar kimi təqdim etmə.
