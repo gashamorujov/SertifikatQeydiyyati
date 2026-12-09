@@ -1,8 +1,8 @@
 // Tətbiqin əsas məntiqi: analiz növbəsi (paralel), nəticələr, baza, kurslar və vəziyyət göstəriciləri.
 import { $, $$, h, btn, iconBtn, chip, icon, toast, copyText, debounce, ask } from "./ui.js";
-import { store, subscribe, initFirebase, saveCertificates, deleteCertificate, putCourse, deleteCourse } from "./firebase.js";
+import { store, subscribe, initFirebase, aiSlots, saveCertificates, deleteCertificate, putCourse, deleteCourse } from "./firebase.js";
 import { buildRows, tsvLine, toCsv, toTsv } from "./parse.js";
-import { analyzeChain, describeTrail } from "./openrouter.js";
+import { analyzeChain, describeTrail, slotMeta } from "./openrouter.js";
 import { fileToDataUrl, fileToCanvas } from "./image.js";
 import { recognizeCanvas, parseOcrLines } from "./ocr.js";
 import { initAdmin } from "./admin.js";
@@ -19,12 +19,13 @@ $$(".tabs button").forEach((b) => b.addEventListener("click", () => showTab(b.da
 $("#engine").addEventListener("click", () => showTab("ai"));
 
 /* ================= vəziyyət göstəriciləri ================= */
-const activeSlots = () => store.slots.filter((s) => s.active && s.key).sort((a, b) => a.n - b.n);
+const activeSlots = () => aiSlots().map((s) => ({ ...s, ...slotMeta(s) })).sort((a, b) => a.order - b.order);
 
 function paintEngine() {
   const a = activeSlots();
   const b = $("#engine");
-  b.textContent = !a.length ? "Yerli OCR" : a.length === 1 ? `AI · OpenRouter ${a[0].n}` : `AI · ${a.length} açar`;
+  b.textContent = a.length ? "OG" : "Yerli OCR";
+  b.title = a.length ? "Analiz mühərriki: OG (ayarları aç)" : "Analiz mühərriki: yerli OCR (ayarları aç)";
   b.classList.toggle("pill-ai", a.length > 0);
 }
 function paintConn() {
@@ -49,7 +50,7 @@ const cache = new Map();
 
 const aiMode = () => activeSlots().length > 0;
 const concurrency = () => (aiMode() ? 4 : 1);
-const sig = () => activeSlots().map((s) => `${s.n}:${s.model}:${s.freeModels.length}`).join(",");
+const sig = () => activeSlots().map((s) => `${s.id}:${s.model}:${s.freeModels.length}`).join(",");
 
 async function analyzeFile(file) {
   const ck = `${file.name}|${file.size}|${file.lastModified}|${sig()}`;
@@ -63,7 +64,7 @@ async function analyzeFile(file) {
       const dataUrl = await fileToDataUrl(file, AI_IMAGE_MAX);
       const res = await analyzeChain(dataUrl, slots);
       raw = res.raw;
-      if (res.trail.length) raw.image_quality_note += ` · ${describeTrail(res.trail)} → OpenRouter ${res.via.slot}`;
+      if (res.trail.length) raw.image_quality_note += ` · ${describeTrail(res.trail)} → ${res.via.label}`;
     } catch (e) {
       aiNote = e.message;
     }
@@ -89,7 +90,6 @@ async function runItem(it) {
     it.note = raw.image_quality_note || "";
     it.error = it.rows.length ? "" : "Şəkildə sertifikat tapılmadı.";
     it.status = it.rows.length ? "done" : "fail";
-    if (it.rows.length && $("#autoSave").checked) await autoSave(it);
   } catch (e) {
     it.error = e.message || "Gözlənilməz xəta.";
     it.status = "fail";
@@ -157,21 +157,6 @@ $("#clearBtn").addEventListener("click", () => {
   updateDock();
   $("#clearBtn").hidden = true;
 });
-try { $("#autoSave").checked = localStorage.getItem("autosave") === "1"; } catch { /* */ }
-$("#autoSave").addEventListener("change", (e) => { try { localStorage.setItem("autosave", e.target.checked ? "1" : "0"); } catch { /* */ } });
-
-async function autoSave(it) {
-  const clean = it.rows.filter((r) => !r.needs_review);
-  if (!clean.length) return;
-  try {
-    const out = await saveCertificates(clean, { skipExisting: true });
-    const skipped = new Set(out.skipped || []);
-    it.saved += out.saved;
-    it.rows = it.rows.filter((r) => r.needs_review || skipped.has(r.number));
-    for (const r of it.rows) if (skipped.has(r.number)) { r.warnings = [...r.warnings, "Bazada artıq var, avtomatik yazılmadı"]; r.needs_review = true; }
-  } catch (e) { toast("Avtomatik yazma alınmadı: " + e.message, "err"); }
-}
-
 /* ================= nəticə kartları ================= */
 function renderGroup(it) {
   const card = groupCard(it);
@@ -338,7 +323,7 @@ function courseCard(code, names, isNew) {
     if (!(await ask(`${code} kodu silinsin?`, { title: "Silinsin?", ok: "Sil", danger: true }))) return;
     try { await deleteCourse(code); toast("Silindi"); } catch (e) { toast(e.message, "err"); }
   } });
-  return h("article", { class: "card course" },
+  return h("article", { class: "card course-card" },
     h("div", { class: "course-code" }, h("span", { class: "lbl-t" }, "Kod"), codeIn),
     h("label", { class: "lbl" }, h("span", { class: "lbl-t" }, "Kurs adı"), ta),
     h("div", { class: "actions" }, save, del));
@@ -348,6 +333,8 @@ function renderCourses() {
 }
 
 /* ================= başlanğıc ================= */
+window.addEventListener("unhandledrejection", (e) => { console.error(e.reason); toast(e.reason?.message || "Gözlənilməz xəta baş verdi.", "err"); });
+
 subscribe((what) => {
   if (what === "online" || what === "error") paintConn();
   if (what === "courses") renderCourses();

@@ -1,54 +1,13 @@
-// OpenRouter klienti: açar/model testi, pulsuz şəkil modellərinin tapılması və çoxlu açar arasında avtomatik keçid (failover).
+// OpenRouter klienti və bütün AI açarları (OpenRouter, Gemini, Groq) arasında avtomatik keçid (failover).
 // DOM-dan asılı deyil. Şəkil artıq data-URL kimi verilir.
 import { OPENROUTER_BASE as BASE, DEFAULT_MODEL, TEST_IMAGE } from "./config.js";
+import { ORError, SYSTEM_PROMPT, USER_PROMPT, SCHEMA, parseJson } from "./ai-common.js";
+import { PROVIDERS, analyzeProviderOnce } from "./providers.js";
 
-export class ORError extends Error {
-  /** kind: auth | credits | quota | rate | model | network | parse | error | exhausted */
-  constructor(message, kind = "error", status = 0) {
-    super(message);
-    this.kind = kind;
-    this.status = status;
-  }
-}
+export { ORError, SYSTEM_PROMPT, SCHEMA, parseJson };
 
 export const FALLBACK_MODELS = ["google/gemini-2.5-flash", "google/gemini-2.5-pro", "openai/gpt-4o-mini", "openai/gpt-4o", "anthropic/claude-sonnet-4.5"];
 const MAX_POOL_TRIES = 6;
-
-export const SYSTEM_PROMPT = `You are a meticulous OCR and data-extraction engine for Azerbaijani maritime training certificates (issued by the State Maritime and Port Agency). A photo may contain ONE or SEVERAL certificates (rotated, overlapping, with glare, lying on any surface). Locate EVERY distinct certificate and call the tool once with all of them in reading order.
-
-For each certificate extract:
-- number: printed next to "SERTİFİKAT / CERTIFICATE №", format LL-NNNN-YY (e.g. SA-0145-25).
-- holder_full: the holder's full name from the AZERBAIJANI line right after "Bununla təsdiq edilir ki," exactly as printed, including the patronymic word "oğlu"/"qızı". Never use the English transliteration line.
-- issue_date: from "Verilmə tarixi / Issued on", as DD.MM.YYYY. This is NOT the date of birth.
-- birth_date: from "Doğum tarixi / Date of Birth", DD.MM.YYYY, or null.
-- certificate_text: the course/training title if one is printed on the certificate, otherwise null. "Vəzifəsi / Capacity" is the holder's job rank, not the course title.
-
-Rules: copy characters exactly; keep Azerbaijani letters Ə ə İ ı Ö ö Ü ü Ç ç Ş ş Ğ ğ; never translate, transliterate or autocorrect. Never invent data: if something is illegible set it to null and list it in uncertain_fields. List every field you are not fully sure about in uncertain_fields. If no certificate is visible, return an empty list and explain in image_quality_note.`;
-
-const USER_PROMPT =
-  'Analyze every certificate visible in this image and answer with ONLY one JSON object {"certificates":[{"number","holder_full","issue_date","birth_date","certificate_text","uncertain_fields"}],"image_quality_note"} — no markdown, no commentary.';
-
-const nullableStr = { type: ["string", "null"] };
-export const SCHEMA = {
-  type: "object",
-  additionalProperties: false,
-  properties: {
-    certificates: {
-      type: "array",
-      items: {
-        type: "object",
-        additionalProperties: false,
-        properties: {
-          number: nullableStr, holder_full: nullableStr, issue_date: nullableStr, birth_date: nullableStr, certificate_text: nullableStr,
-          uncertain_fields: { type: "array", items: { type: "string" } },
-        },
-        required: ["number", "holder_full", "issue_date", "birth_date", "certificate_text", "uncertain_fields"],
-      },
-    },
-    image_quality_note: { type: "string" },
-  },
-  required: ["certificates", "image_quality_note"],
-};
 
 // ----------------------------------------------------------------------------- HTTP
 function errorFrom(status, data, fallbackText = "") {
@@ -195,20 +154,6 @@ export async function testSlot({ key, mode = "single", model = "" }) {
 }
 
 // ----------------------------------------------------------------------------- analiz
-export function parseJson(text) {
-  let t = String(text || "").trim().replace(/^```(?:json)?\s*|\s*```$/gi, "").trim();
-  let obj;
-  try { obj = JSON.parse(t); } catch {
-    const m = /\{[\s\S]*\}/.exec(t);
-    if (!m) throw new ORError("AI cavabı JSON deyil.", "parse");
-    try { obj = JSON.parse(m[0]); } catch { throw new ORError("AI cavabı oxunmadı (JSON xətası).", "parse"); }
-  }
-  if (Array.isArray(obj)) obj = { certificates: obj };
-  if (!obj || typeof obj !== "object") throw new ORError("AI cavabı gözlənilən formatda deyil.", "parse");
-  obj.certificates = Array.isArray(obj.certificates) ? obj.certificates.filter((c) => c && typeof c === "object") : [];
-  return obj;
-}
-
 function contentText(resp) {
   const msg = resp?.choices?.[0]?.message;
   if (!msg) throw new ORError("AI boş cavab qaytardı.", "parse");
@@ -246,27 +191,44 @@ export const resetCooldowns = () => cooldowns.clear();
 
 export const KIND_LABEL = { skipped: "müvəqqəti atlandı", auth: "açar xətası", credits: "balans bitib", quota: "gündəlik limit", rate: "limit", model: "model xətası", network: "şəbəkə", parse: "oxunmayan cavab", error: "xəta" };
 
-/** slots: [{n, key, active, mode:"single"|"pool", model, freeModels}] — n artan sırada: 1 əsas, qalanları ehtiyat. */
+/** Açarın növü və ümumi identifikatorları: OpenRouter "s<n>", digər provayderlər "p<n>". */
+export function slotMeta(slot) {
+  const provider = slot.provider && slot.provider !== "openrouter" && PROVIDERS[slot.provider] ? slot.provider : "openrouter";
+  const or = provider === "openrouter";
+  return {
+    provider,
+    id: or ? `s${slot.n}` : `p${slot.n}`,
+    label: or ? `OpenRouter ${slot.n}` : slot.label || PROVIDERS[provider].name,
+    order: or ? slot.n : 1000 + slot.n,
+  };
+}
+
+/**
+ * slots: [{n, key, active, provider?, mode:"single"|"pool", model, freeModels, label?}]
+ * OpenRouter açarları öndə (n artan), sonra Gemini / Groq (n artan). Xəta olarsa növbətiyə keçilir.
+ */
 export async function analyzeChain(dataUrl, slots) {
-  const ordered = slots.filter((s) => s.active && s.key).sort((a, b) => a.n - b.n);
-  if (!ordered.length) throw new ORError("Aktiv OpenRouter açarı yoxdur.", "auth");
+  const ordered = slots.filter((s) => s.active && s.key).map((s) => ({ ...s, ...slotMeta(s) })).sort((a, b) => a.order - b.order);
+  if (!ordered.length) throw new ORError("Aktiv AI açarı yoxdur.", "auth");
   const trail = [];
   for (const slot of ordered) {
-    const sk = `s${slot.n}`;
-    if (isCool(sk)) { trail.push({ slot: slot.n, kind: "skipped", message: "müvəqqəti atlandı" }); continue; }
-    const pool = slot.mode === "pool";
-    const models = pool ? preferOrder(slot.freeModels || []) : [slot.model || DEFAULT_MODEL];
+    const sk = slot.id;
+    const entry = { slot: slot.n, id: slot.id, label: slot.label };
+    if (isCool(sk)) { trail.push({ ...entry, kind: "skipped", message: "müvəqqəti atlandı" }); continue; }
+    const external = slot.provider !== "openrouter";
+    const pool = !external && slot.mode === "pool";
+    const models = pool ? preferOrder(slot.freeModels || []) : [slot.model || (external ? "" : DEFAULT_MODEL)];
     let tries = 0, rateHits = 0;
     for (const model of models) {
-      const mk = `m${slot.n}|${model}`;
+      const mk = `m${slot.id}|${model}`;
       if (isCool(mk)) continue;
       if (tries++ >= MAX_POOL_TRIES) break;
       try {
-        const raw = await analyzeOnce(slot.key, model, dataUrl);
-        return { raw, via: { slot: slot.n, model }, trail };
+        const raw = external ? await analyzeProviderOnce(slot.provider, slot.key, model, dataUrl) : await analyzeOnce(slot.key, model, dataUrl);
+        return { raw, via: { slot: slot.n, id: slot.id, label: slot.label, provider: slot.provider, model }, trail };
       } catch (e) {
         const kind = e.kind || "error";
-        trail.push({ slot: slot.n, model, kind, message: e.message });
+        trail.push({ ...entry, model, kind, message: e.message });
         if (kind === "auth" || kind === "credits") { cool(sk, 600_000); break; }
         if (kind === "quota") { cool(sk, 1_800_000); break; }
         if (kind === "rate") {
@@ -277,14 +239,17 @@ export async function analyzeChain(dataUrl, slots) {
       }
     }
   }
-  const err = new ORError("Bütün OpenRouter açarları cavab vermədi: " + describeTrail(trail), "exhausted");
+  const err = new ORError("Bütün AI açarları cavab vermədi: " + describeTrail(trail), "exhausted");
   err.trail = trail;
   throw err;
 }
 
-/** "OpenRouter 1: limit → OpenRouter 2: şəbəkə" */
+/** "OpenRouter 1: limit → Gemini: şəbəkə" */
 export function describeTrail(trail) {
-  const bySlot = new Map();
-  for (const t of trail) if (!bySlot.has(t.slot)) bySlot.set(t.slot, KIND_LABEL[t.kind] || t.kind);
-  return [...bySlot].map(([n, why]) => `OpenRouter ${n}: ${why}`).join(" → ");
+  const byId = new Map();
+  for (const t of trail) {
+    const id = t.id || `s${t.slot}`;
+    if (!byId.has(id)) byId.set(id, `${t.label || `OpenRouter ${t.slot}`}: ${KIND_LABEL[t.kind] || t.kind}`);
+  }
+  return [...byId.values()].join(" → ");
 }

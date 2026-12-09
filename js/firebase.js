@@ -1,15 +1,18 @@
-// Firebase Realtime Database qatı: sertifikatlar, kurslar və OpenRouter ayarları (bütün istifadəçilər üçün canlı).
+// Firebase Realtime Database qatı: sertifikatlar, kurslar və AI ayarları (OpenRouter, Gemini, Groq) — bütün istifadəçilər üçün canlı.
 import { FIREBASE_CONFIG, FIREBASE_SDK } from "./config.js";
 import { DEFAULT_COURSES } from "./courses.js";
 import { toList, validateForSave, CODE_RE, KEY_RE, cleanSpaces } from "./parse.js";
+import { PROVIDERS } from "./providers.js";
 
 export const store = {
   certs: [],                       // [{key, number, holder, code, course, issueDate, createdAt}]
   courses: { ...DEFAULT_COURSES }, // {SA: [ad, ...]}
   slots: [],                       // OpenRouter yuvaları (bax: normSlot)
+  providers: [],                   // Gemini / Groq açarları (bax: normProvider)
   adminHash: null,                 // giriş kodunun SHA-256 hash-i (null = ilkin kod)
   online: false,
   ready: false,
+  settingsReady: false,          // ayarlar bazadan ilk dəfə oxunub
   error: null,
 };
 
@@ -23,9 +26,10 @@ function normSlot(n, v) {
   const num = Number(v?.n) || Number(n);
   return {
     n: num,
+    provider: "openrouter",
     key: String(v?.key || ""),
     active: !!v?.active && !!v?.key,
-    mode: num <= 2 ? "single" : "pool",
+    mode: v?.mode === "single" || v?.mode === "pool" ? v.mode : num <= 2 ? "single" : "pool",
     model: String(v?.model || ""),
     freeModels: toList(v?.freeModels).map(String),
     testedAt: Number(v?.testedAt) || 0,
@@ -35,6 +39,38 @@ function normSlot(n, v) {
     lastError: String(v?.lastError || ""),
   };
 }
+
+function normProvider(n, v) {
+  const provider = String(v?.provider || "");
+  if (!PROVIDERS[provider]) return null;
+  const key = String(v?.key || "");
+  const model = String(v?.model || "");
+  return {
+    n: Number(v?.n) || Number(n),
+    provider, key, model,
+    active: !!v?.active && !!key && !!model,
+    mode: "single",
+    freeModels: [],
+    testedAt: Number(v?.testedAt) || 0,
+    latencyMs: Number(v?.latencyMs) || 0,
+    lastError: String(v?.lastError || ""),
+  };
+}
+
+/** Eyni provayderdən bir neçə açar varsa "Gemini 1", "Gemini 2" kimi adlandırılır. */
+function labelProviders(list) {
+  const total = {};
+  for (const p of list) total[p.provider] = (total[p.provider] || 0) + 1;
+  const seen = {};
+  for (const p of list) {
+    seen[p.provider] = (seen[p.provider] || 0) + 1;
+    p.label = total[p.provider] > 1 ? `${PROVIDERS[p.provider].name} ${seen[p.provider]}` : PROVIDERS[p.provider].name;
+  }
+  return list;
+}
+
+/** Analiz üçün aktiv açarların hamısı (OpenRouter + digər provayderlər). */
+export const aiSlots = () => [...store.slots, ...store.providers].filter((s) => s.active && s.key);
 
 export async function initFirebase() {
   try {
@@ -77,6 +113,8 @@ export async function initFirebase() {
       const v = s.val() || {};
       store.adminHash = typeof v.adminHash === "string" ? v.adminHash : null;
       store.slots = Object.entries(v.openrouter?.slots || {}).map(([k, x]) => normSlot(k.replace(/^s/, ""), x)).filter((x) => x.n > 0).sort((a, b) => a.n - b.n);
+      store.providers = labelProviders(Object.entries(v.providers || {}).map(([k, x]) => normProvider(k.replace(/^p/, ""), x)).filter((x) => x && x.n > 0).sort((a, b) => a.n - b.n));
+      store.settingsReady = true;
       emit("settings");
     }, fail);
   } catch (e) {
@@ -97,7 +135,7 @@ const wrap = (e) => {
 };
 
 // ----------------------------------------------------------------------------- sertifikatlar
-export async function saveCertificates(rows, { overwrite = false, skipExisting = false } = {}) {
+export async function saveCertificates(rows, { overwrite = false } = {}) {
   const f = need();
   if (!rows.length) throw new Error("Yazılacaq sətir yoxdur.");
   if (rows.length > 500) throw new Error("Bir dəfəyə maksimum 500 sətir.");
@@ -112,14 +150,7 @@ export async function saveCertificates(rows, { overwrite = false, skipExisting =
   if (errors.length) throw Object.assign(new Error("Məlumatlarda xəta var."), { status: 422, errors });
 
   const existing = new Map(store.certs.map((c) => [c.key, c]));
-  let conflicts = [...clean.keys()].filter((k) => existing.has(k)).sort();
-  let skipped = [];
-  if (conflicts.length && skipExisting) {
-    for (const k of conflicts) clean.delete(k);
-    skipped = conflicts;
-    conflicts = [];
-    if (!clean.size) return { saved: 0, overwritten: 0, skipped };
-  }
+  const conflicts = [...clean.keys()].filter((k) => existing.has(k)).sort();
   if (conflicts.length && !overwrite) throw Object.assign(new Error("Bəzi nömrələr bazada artıq var."), { status: 409, conflicts });
 
   const patch = {};
@@ -128,7 +159,7 @@ export async function saveCertificates(rows, { overwrite = false, skipExisting =
     patch[k] = { ...v, createdAt: typeof prev === "number" ? prev : f.ts() };
   }
   try { await f.update(f.ref("certificates"), patch); } catch (e) { throw wrap(e); }
-  return { saved: clean.size, overwritten: conflicts.length, skipped };
+  return { saved: clean.size, overwritten: conflicts.length };
 }
 
 export async function deleteCertificate(key) {
@@ -151,7 +182,7 @@ export async function deleteCourse(code) {
   try { await f.remove(f.ref(`courses/${code}`)); } catch (e) { throw wrap(e); }
 }
 
-// ----------------------------------------------------------------------------- OpenRouter ayarları (admin)
+// ----------------------------------------------------------------------------- AI ayarları (admin)
 export async function setSlot(n, data) {
   const f = need();
   try { await f.set(f.ref(`settings/openrouter/slots/s${n}`), { ...data, n }); } catch (e) { throw wrap(e); }
@@ -159,6 +190,14 @@ export async function setSlot(n, data) {
 export async function removeSlot(n) {
   const f = need();
   try { await f.remove(f.ref(`settings/openrouter/slots/s${n}`)); } catch (e) { throw wrap(e); }
+}
+export async function setProvider(n, data) {
+  const f = need();
+  try { await f.set(f.ref(`settings/providers/p${n}`), { ...data, n }); } catch (e) { throw wrap(e); }
+}
+export async function removeProvider(n) {
+  const f = need();
+  try { await f.remove(f.ref(`settings/providers/p${n}`)); } catch (e) { throw wrap(e); }
 }
 export async function setAdminHash(hash) {
   const f = need();
